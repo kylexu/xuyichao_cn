@@ -2,11 +2,11 @@ baseURL = 'https://xuyichao.cn/'
 # Change the default theme to be use when building the site with Hugo
 theme = "LoveIt"
 languageCode = 'en-us'
-title = 'Xu Yichao Personal Site'
+title = 'Yichao Xu, Ph.D.'
 
 # Author config
 [author]
-  name = "Dr X"
+  name = "Yichao Xu"
   email = "master[at]xuyichao.cn"
   link = ""
 
@@ -46,3 +46,11 @@ title = 'Xu Yichao Personal Site'
   [markup.highlight]
     # false is a necessary configuration (https://github.com/dillonzq/LoveIt/issues/158)
     noClasses = false
+
+# Professional homepage
+[params]
+  description = "Yichao Xu, Ph.D. | Applied AI, Computer Vision and Intelligent Imaging"
+  [params.home.profile]
+    enable = false
+  [params.home.posts]
+    enable = false
