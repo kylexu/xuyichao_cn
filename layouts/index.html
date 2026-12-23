@@ -1,0 +1,43 @@
+{{ define "content" }}
+<style>
+.xp{--ink:#142b43;--muted:#526578;--line:#dce5ed;--surface:#fff;--soft:#f4f8fb;--accent:#087b93;max-width:1080px;margin:0 auto;padding:36px 24px 64px;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}
+[theme=dark] .xp{--ink:#e5edf7;--muted:#aabdd0;--line:#344759;--surface:#202e3c;--soft:#192631;--accent:#65c9de}
+.xp *{box-sizing:border-box}.xp a{color:var(--accent);text-decoration:none}.xp a:hover{text-decoration:underline}.xp a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.xp-hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#12283e,#16445b);color:#fff;border-radius:20px;padding:50px 44px;display:grid;grid-template-columns:1fr 150px;align-items:center;gap:30px}
+.xp-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 10%,#4098b244,transparent 44%),repeating-linear-gradient(90deg,transparent 0 47px,#ffffff07 48px 49px);pointer-events:none}
+.xp-hero>*{position:relative}.xp-kicker{font-size:.73rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700;color:#a5e0e7;margin:0 0 12px}.xp h1{font-size:clamp(2.2rem,5vw,3.65rem);line-height:1.1;letter-spacing:-.045em;margin:0 0 14px;color:inherit}.xp-role{font-size:1.12rem;font-weight:550;margin:0 0 12px}.xp-lead{color:#cce0e9;max-width:620px;margin:0;font-size:1rem}.xp-avatar{width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px solid #ffffff50;background:#294b60}.xp-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}.xp-links a{display:inline-flex;align-items:center;min-height:42px;padding:8px 15px;border:1px solid #ffffff50;border-radius:8px;color:#fff;font-size:.86rem;font-weight:600}.xp-links a:first-child{background:#e5f5f7;color:#123c4e;border-color:#e5f5f7}.xp-links a:hover{background:#ffffff24;text-decoration:none}.xp-links a:first-child:hover{background:#fff}
+.xp-section{margin-top:42px}.xp-label{color:var(--accent);font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;font-weight:750;margin:0 0 7px}.xp h2{font-size:1.65rem;letter-spacing:-.025em;line-height:1.25;margin:0 0 19px;color:var(--ink)}.xp h3{font-size:1.02rem;line-height:1.35;margin:0 0 8px;color:var(--ink)}.xp p{margin-top:0}.xp-about{font-size:1.04rem;color:var(--muted);max-width:850px}.xp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.xp-card{padding:23px;border:1px solid var(--line);background:var(--surface);border-radius:13px}.xp-card p{color:var(--muted);font-size:.91rem;margin:0}.xp-index{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:var(--soft);color:var(--accent);border-radius:9px;font-size:.8rem;font-weight:750;margin-bottom:14px}
+.xp-split{display:grid;grid-template-columns:1.3fr 1fr;gap:34px}.xp-timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:22px}.xp-job{position:relative;padding-bottom:21px}.xp-job:last-child{padding-bottom:0}.xp-job:before{content:"";position:absolute;top:7px;left:-28px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}.xp-job time{display:block;font-size:.77rem;color:var(--accent);font-weight:650}.xp-job h3{margin:3px 0}.xp-job p{font-size:.9rem;color:var(--muted);margin:0}.xp-edu{padding:14px 0;border-bottom:1px solid var(--line)}.xp-edu:first-of-type{padding-top:0}.xp-edu p{margin:0;color:var(--muted);font-size:.87rem}.xp-paper{display:block;padding:16px 0;border-bottom:1px solid var(--line)}.xp-paper strong{display:block;font-size:1rem;color:var(--ink)}.xp-paper span{font-size:.86rem;color:var(--muted)}.xp-bottom{padding:24px;border-radius:12px;background:var(--soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px}.xp-bottom p{margin:0;color:var(--muted);font-size:.91rem}.xp-bottom a{white-space:nowrap;font-weight:650}
+@media(max-width:680px){.xp{padding:18px 14px 40px}.xp-hero{padding:27px 23px;grid-template-columns:1fr;gap:18px}.xp-avatar{grid-row:1;width:94px;height:94px}.xp-grid,.xp-split{grid-template-columns:1fr;gap:14px}.xp-section{margin-top:32px}.xp-card{padding:18px}.xp-bottom{align-items:flex-start;flex-direction:column}.xp-split>.xp-section{margin-top:24px}}
+</style>
+<div class="xp">
+<section class="xp-hero" aria-label="Introduction">
+<div><p class="xp-kicker">Research · Engineering · Innovation</p><h1>Yichao Xu, Ph.D.</h1><p class="xp-role">Staff Image Scientist · OMNIVISION · Singapore</p><p class="xp-lead">Applied AI, computer vision and intelligent imaging — bridging scientific research and real-world engineering.</p>
+<div class="xp-links"><a href="https://www.linkedin.com/in/xuyc2010/">LinkedIn</a><a href="https://github.com/kylexu">GitHub</a><a href="https://scholar.google.com/scholar?q=Yichao+Xu+light+field">Publications</a><a href="#experience">Experience</a></div></div>
+<img class="xp-avatar" src="{{ "images/avatar.jpg" | relURL }}" alt="Yichao Xu" width="150" height="150">
+</section>
+<section class="xp-section"><p class="xp-label">Profile</p><h2>From research to real-world technology</h2><p class="xp-about">I am a researcher and engineer with over a decade of experience in computer vision, image processing and computational imaging. At OMNIVISION, I develop algorithms and applications for event-based vision sensors. Previously, I was a Scientist at A*STAR I²R and an Assistant Professor at Osaka University. My work spans academic research, industrial R&amp;D and technology translation.</p></section>
+<section class="xp-section"><p class="xp-label">Expertise</p><h2>What I work on</h2><div class="xp-grid">
+<article class="xp-card"><span class="xp-index">01</span><h3>Applied AI &amp; Computer Vision</h3><p>Machine learning, visual recognition and image processing.</p></article>
+<article class="xp-card"><span class="xp-index">02</span><h3>Intelligent Imaging</h3><p>Event-based vision, light-field imaging, computational photography and 3D reconstruction.</p></article>
+<article class="xp-card"><span class="xp-index">03</span><h3>Algorithm Engineering</h3><p>Algorithm prototyping, on-chip processing and imaging system development.</p></article>
+<article class="xp-card"><span class="xp-index">04</span><h3>Research &amp; Innovation</h3><p>Interdisciplinary collaboration, technical mentoring and technology translation.</p></article>
+</div></section>
+<div class="xp-split"><section class="xp-section" id="experience"><p class="xp-label">Career</p><h2>Professional experience</h2><div class="xp-timeline">
+<div class="xp-job"><time>2024 – Present</time><h3>OMNIVISION</h3><p>Staff Image Scientist · Singapore</p></div>
+<div class="xp-job"><time>2019 – 2024</time><h3>A*STAR · I²R</h3><p>Scientist · Singapore</p></div>
+<div class="xp-job"><time>2017 – 2019</time><h3>Osaka University</h3><p>Assistant Professor · Japan</p></div>
+<div class="xp-job"><time>2016 – 2017</time><h3>ASTRI</h3><p>Senior Engineer · Hong Kong</p></div>
+<div class="xp-job"><time>2016</time><h3>City University of Hong Kong</h3><p>Postdoctoral Research Fellow</p></div>
+</div></section><section class="xp-section"><p class="xp-label">Education</p><h2>Academic background</h2>
+<div class="xp-edu"><h3>Ph.D. · Kyushu University</h3><p>2015 · Advanced Information Technology</p></div>
+<div class="xp-edu"><h3>M.Sc. · University of Chinese Academy of Sciences</h3><p>2010 · Shanghai Institute of Applied Physics</p></div>
+</section></div>
+<section class="xp-section"><p class="xp-label">Publications</p><h2>Selected research</h2>
+<a class="xp-paper" href="https://scholar.google.com/scholar?q=TransCut2+Transparent+Object+Segmentation+from+a+Light-Field+Image"><strong>TransCut2: Transparent Object Segmentation from a Light-Field Image</strong><span>IEEE Transactions on Computational Imaging · 2019</span></a>
+<a class="xp-paper" href="https://scholar.google.com/scholar?q=TransCut+Transparent+Object+Segmentation+from+a+Light-Field+Image+ICCV"><strong>TransCut: Transparent Object Segmentation from a Light-Field Image</strong><span>IEEE International Conference on Computer Vision (ICCV) · 2015</span></a>
+<a class="xp-paper" href="https://scholar.google.com/scholar?q=Light+Field+Distortion+Feature+for+Transparent+Object+Classification"><strong>Light Field Distortion Feature for Transparent Object Classification</strong><span>Computer Vision and Image Understanding · 2015</span></a>
+</section>
+<section class="xp-section xp-bottom"><div><h3>Let's connect</h3><p>I welcome professional exchanges and research collaborations in applied AI and intelligent imaging.</p></div><a href="https://www.linkedin.com/in/xuyc2010/">Connect on LinkedIn →</a></section>
+</div>
+{{ end }}
