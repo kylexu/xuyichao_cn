@@ -111,6 +111,7 @@
             {{- dict "Content" .Content "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | safeHTML -}}
         </div>
 
+        {{ if $dao }}<aside class="dao-provenance" style="font-size:.85rem;line-height:1.7;margin:1.5rem 0;padding:1rem;border:1px solid var(--dao-line,#aaa);border-radius:10px;color:var(--dao-muted,inherit)"><strong>文本来源及版权说明</strong><p>原文为老子《道德经》公有领域古文，采用通行本章序、简体字及本专栏分句排印，各传本可能存在异文。古籍对照参考：<a href="https://zh.wikisource.org/wiki/道德經_(王弼本)">维基文库《道德经（王弼本）》</a>（<a href="https://zh.wikisource.org/w/index.php?title=道德經_(王弼本)&amp;action=history">修订记录</a>）。该链接供对照，不代表逐字采用其校勘本；维基文库自身受保护的编辑贡献适用其页面所列许可。</p><p>现代文译文、儿童讲解、生活例子及思考题由 ChatGPT 根据古文辅助生成，未指定采用任何现代译注著作，不作为特定学者的译文或权威定本。如发现文本来源、署名或权利问题，欢迎联系本站核实并更正。</p></aside>{{ end }}
         {{- /* Footer */ -}}
         {{- partial "single/footer.html" . -}}
 
