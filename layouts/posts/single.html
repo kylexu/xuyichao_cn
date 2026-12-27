@@ -20,6 +20,22 @@
         </div>
     {{- end -}}
 
+    {{ if $dao }}<style>.dao-reading{--dao-ink:#40392f;--dao-muted:#786b59;--dao-accent:#94633e;--dao-paper:#f6f0e4;--dao-line:#d9cbb6;--dao-question:#edf1e7;max-width:760px;margin-inline:auto}
+[theme=dark] .dao-reading,[data-theme=dark] .dao-reading{--dao-ink:#eee5d6;--dao-muted:#b5aa98;--dao-accent:#dfb584;--dao-paper:#34312b;--dao-line:#575044;--dao-question:#303a32}
+.dao-reading .dao-kicker{text-align:center;color:var(--dao-accent);letter-spacing:.16em;font-size:.83rem;padding-top:1rem}
+.dao-reading .dao-kicker span{display:block;font-size:.65rem;letter-spacing:.24em;margin-top:.4rem}
+.dao-reading .single-title{text-align:center;font-family:"Noto Serif SC","Songti SC",STSong,SimSun,serif;font-size:clamp(1.55rem,4vw,2.3rem);line-height:1.5;margin:1rem 0 .75rem;color:var(--dao-ink);animation:none}
+.dao-reading .post-meta{text-align:center;color:var(--dao-muted);margin-bottom:2rem}
+.dao-reading .content{font-size:1.08rem;line-height:1.95;color:var(--dao-ink);overflow-wrap:break-word}
+.dao-reading .content h2{font-size:1.24rem;font-weight:600;color:var(--dao-accent);margin:2rem 0 .7rem;padding:0 0 .35rem;border-bottom:1px solid var(--dao-line)}
+.dao-reading .content h2::before,.dao-reading .content h2::after,.dao-reading .content h2>a{display:none!important;content:none!important}
+.dao-reading .content h2:first-of-type{text-align:center;margin-top:0;border:0;letter-spacing:.2em}
+.dao-reading .content h2:first-of-type+p{background:var(--dao-paper);border:1px solid var(--dao-line);border-radius:14px;padding:1.5rem .85rem;text-align:center;font-family:"Noto Serif SC","Songti SC",STSong,SimSun,serif;font-size:clamp(1.12rem,3vw,1.4rem);line-height:2.15}
+.dao-reading .content h2:last-of-type+p{background:var(--dao-question);border-radius:12px;padding:1rem 1.2rem}
+.dao-reading .content hr+p{font-size:.82rem;color:var(--dao-muted);line-height:1.65}
+.dao-reading .content p{margin:.8rem 0 1.2rem}
+@media(max-width:600px){.dao-reading .content{font-size:1rem;line-height:1.9}}
+</style>{{ end }}
     <article class="page single{{ if $dao }} dao-reading{{ end }}">
         {{ if $dao }}<div class="dao-kicker">道德经 · 亲子共读 <span>TAO TE CHING</span></div>{{ end }}
         {{- /* Title */ -}}
