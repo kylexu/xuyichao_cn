@@ -1,0 +1,29 @@
+// Scoped typography for the Tao Te Ching family reading series.
+.dao-reading {
+  --dao-ink: #40392f;
+  --dao-muted: #786b59;
+  --dao-accent: #94633e;
+  --dao-paper: #f6f0e4;
+  --dao-line: #d9cbb6;
+  --dao-question: #edf1e7;
+  max-width: 760px;
+  margin-inline: auto;
+  .dao-kicker { text-align:center; color:var(--dao-accent); letter-spacing:.16em; font-size:.83rem; padding-top:1.5rem; }
+  .dao-kicker span { display:block; font-size:.65rem; letter-spacing:.24em; margin-top:.4rem; }
+  .single-title { text-align:center; font-family:"Noto Serif SC","Songti SC",STSong,SimSun,serif; font-size:clamp(1.55rem,4vw,2.3rem); line-height:1.5; margin:1rem 0 .75rem; color:var(--dao-ink); animation:none; }
+  .post-meta { text-align:center; color:var(--dao-muted); margin-bottom:2rem; }
+  .content { font-size:1.08rem; line-height:1.95; color:var(--dao-ink); overflow-wrap:break-word; }
+  .content h2 { font-size:1.24rem; font-weight:600; color:var(--dao-accent); margin:2rem 0 .7rem; padding:0 0 .35rem; border-bottom:1px solid var(--dao-line); }
+  .content h2::before, .content h2 > a.header-mark { display:none; content:none; }
+  .content h2:first-child { text-align:center; margin-top:0; border:0; letter-spacing:.2em; }
+  .content h2:first-child + p { background:var(--dao-paper); border:1px solid var(--dao-line); border-radius:14px; padding:1.5rem .85rem; text-align:center; font-family:"Noto Serif SC","Songti SC",STSong,SimSun,serif; font-size:clamp(1.12rem,3vw,1.4rem); line-height:2.15; }
+  .content h2:last-of-type + p { background:var(--dao-question); border-radius:12px; padding:1rem 1.2rem; }
+  .content hr + p { font-size:.82rem; color:var(--dao-muted); line-height:1.65; }
+  .content p { margin:.8rem 0 1.2rem; }
+  .dao-nav { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.75rem; border-top:1px solid var(--dao-line); padding:1rem 0; }
+}
+[theme=dark] .dao-reading {
+  --dao-ink:#e5ddce; --dao-muted:#b5aa98; --dao-accent:#dfb584;
+  --dao-paper:#34312b; --dao-line:#575044; --dao-question:#303a32;
+}
+@media (max-width: 600px) { .dao-reading .content { font-size:1rem; line-height:1.9; } .dao-reading .dao-kicker { padding-top:.7rem; } }
