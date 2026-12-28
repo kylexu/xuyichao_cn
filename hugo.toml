@@ -54,3 +54,15 @@ title = 'Yichao Xu, Ph.D.'
     enable = false
   [params.home.posts]
     enable = false
+
+# Waline comments and historical page views (replaces Valine / LeanCloud)
+[params.page.comment]
+  enable = true
+  [params.page.comment.valine]
+    enable = false
+    visitor = false
+    recordIP = false
+  [params.page.comment.waline]
+    enable = true
+    serverURL = "https://xuyichao-waline.vercel.app"
+    pageview = true

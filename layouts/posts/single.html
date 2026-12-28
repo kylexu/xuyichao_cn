@@ -66,6 +66,13 @@
                         {{- dict "Categories" . | T "includedInCategories" | safeHTML -}}
                     </span>
                 {{- end -}}
+                {{- if $dao -}}
+                    {{- $comment := .Scratch.Get "comment" | default dict -}}
+                    {{- $waline := $comment.waline | default dict -}}
+                    {{- if and $comment.enable $waline.enable $waline.pageview -}}
+                        &nbsp;<span><i class="far fa-eye fa-fw" aria-hidden="true"></i>&nbsp;<span class="waline-pageview-count" data-path="{{ .RelPermalink }}">–</span>&nbsp;{{ T "views" }}</span>
+                    {{- end -}}
+                {{- end -}}
             </div>
             {{ if not $dao }}<div class="post-meta-line">
                 {{- with .Site.Params.dateformat | default "2006-01-02" | .PublishDate.Format -}}
@@ -74,7 +81,10 @@
                 <i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;{{ T "wordCount" .WordCount }}&nbsp;
                 <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;{{ T "readingTime" .ReadingTime }}&nbsp;
                 {{- $comment := .Scratch.Get "comment" | default dict -}}
-                {{- if $comment.enable | and $comment.valine.enable | and $comment.valine.visitor -}}
+                {{- $waline := $comment.waline | default dict -}}
+                {{- if and $comment.enable $waline.enable $waline.pageview -}}
+                    <span><i class="far fa-eye fa-fw" aria-hidden="true"></i>&nbsp;<span class="waline-pageview-count" data-path="{{ .RelPermalink }}">–</span>&nbsp;{{ T "views" }}</span>&nbsp;
+                {{- else if and $comment.enable $comment.valine.enable $comment.valine.visitor -}}
                     <span id="{{ .RelPermalink }}" class="leancloud_visitors" data-flag-title="{{ .Title }}">
                         <i class="far fa-eye fa-fw" aria-hidden="true"></i>&nbsp;<span class=leancloud-visitors-count></span>&nbsp;{{ T "views" }}
                     </span>&nbsp;
